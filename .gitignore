@@ -47,7 +47,6 @@ sftp-config.json
 /images/tmp
 /maintenance/.mweval_history
 /maintenance/.mwsql_history
-/LocalSettings.php
 /includes/PlatformSettings.php
 
 # Building & testing
@@ -95,3 +94,15 @@ Thumbs.db
 docker-compose.override.yml
 .env
 .devcontainer/*
+
+# Ysarxiv-Settings
+/.well-known
+/matomo-tracking-code.js
+# sitemaps
+/sitemap
+
+# site auth
+/baidu_verify_*
+/google*.html
+/BingSiteAuth.xml
+/sogousiteverification.txt
