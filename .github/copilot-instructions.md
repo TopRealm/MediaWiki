@@ -38,6 +38,15 @@
   属档案馆定制，不是「与上游不一致」，不要清理或还原成上游版本
 - 密钥不入库，敏感值 `require` 外部 `YsArchives-Settings/*.php`
 
+## 依赖与已弃用仓库
+
+- vendor **由服务器对 core/extensions/skins 跑 composer 生成**
+  （`composer-merge-plugin` + `composer.local.json`），不是独立仓库，不要提议同步 vendor 镜像
+- 已归档仓库不再纳入任何 issue 或工作：`mediawiki-vendor`、`MediaWiki-Patchset`、
+  `IndexNow-AutoSubmit`、`AISEOMeta`、`InterfaceCodes`、`Twinkle`、`oa-web-render`
+- **归档仓库 ≠ 功能弃用**：如 Twinkle 小工具仍在 `YsArchives-Gadgets` 维护，
+  判断前先确认功能是否还在用
+
 ## 验证
 
 按改动范围选最小命令：`php -l <file>`、`composer lint`、`composer phpcs`、
