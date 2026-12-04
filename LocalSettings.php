@@ -301,11 +301,11 @@ $wgHooks['SkinAddFooterLinks'][] = static function ( Skin $skin, string $key, ar
 	];
 	if ( $key === 'info' ) {
 		foreach ( $infoMessages as $name => $msgKey ) {
-			$footerlinks[$name] = Html::rawElement( 'p', [], $skin->msg( $msgKey )->text() );
+			$footerlinks[$name] = \MediaWiki\Html\Html::rawElement( 'p', [], $skin->msg( $msgKey )->text() );
 		}
 	} elseif ( $key === 'places' ) {
 		foreach ( $placeLinks as $name => $link ) {
-			$footerlinks[$name] = Html::element( 'a', [ 'href' => $link[0] ], $skin->msg( $link[1] )->text() );
+			$footerlinks[$name] = \MediaWiki\Html\Html::element( 'a', [ 'href' => $link[0] ], $skin->msg( $link[1] )->text() );
 		}
 	}
 };
