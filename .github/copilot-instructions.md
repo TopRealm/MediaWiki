@@ -22,6 +22,7 @@
 - 不贴长 diff、完整文件、命令原始输出、探查过程
 - 证据只留 `文件:行号`、commit sha、命令名 + 结果
 - 一条 issue 一条汇总评论，补充靠编辑而非连发
+- 回写 issue/评论正文**必须保留换行**：用 `-Raw` 读、整串写；禁止 PowerShell 数组 + `Set-Content -NoNewline`（会把多行压成单行毁掉排版）
 - 只勾真正做完的；未全验收不关 issue，用 `Refs #N` 而非 `Fixes #N`
 - 长核对表放 PR，issue 只留链接
 - 跨仓库引用写全 `TopRealm/仓库#N`
