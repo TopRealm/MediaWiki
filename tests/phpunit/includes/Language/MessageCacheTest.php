@@ -309,6 +309,21 @@ class MessageCacheTest extends MediaWikiLangTestCase {
 	}
 
 	/**
+	 * An override of a message that the content language only inherits from a
+	 * fallback language must still be used.
+	 */
+	public function testLocalOverrideOfInheritedMessage() {
+		// "brackets" is not translated into the content language (de),
+		// it is only defined by the fallback language (en).
+		$messageCache = $this->getServiceContainer()->getMessageCache();
+		$messageCache->enable();
+
+		$this->makePage( 'Brackets', 'de', 'LOCAL OVERRIDE' );
+
+		$this->assertSame( 'LOCAL OVERRIDE', $messageCache->get( 'brackets', true, 'de' ) );
+	}
+
+	/**
 	 * @dataProvider provideLocalOverride
 	 * @param string $messageKey
 	 */

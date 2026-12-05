@@ -1251,8 +1251,12 @@ class MessageCache implements LoggerAwareInterface {
 				$this->cache->getField( $code, 'HASH' )
 			);
 		} else {
-			// Message page either does not exist or does not override a software message
-			if ( !$this->isMainCacheable( $title, $code ) ) {
+			// Message page either does not exist or does not override a software message.
+			// Use the same check as the bulk load above. Since 1.46 the localisation cache
+			// resolves fallback languages at read time, so the per-language check would
+			// claim that a page whose message is merely inherited is already cached, even
+			// though the bulk load only loads the content language's own message list.
+			if ( !$this->isMainCacheable( $title ) ) {
 				// Message page does not override any software-defined message. A custom
 				// message might be defined to have content or settings specific to the wiki.
 				// Load the message page, utilizing the individual message cache as needed.
