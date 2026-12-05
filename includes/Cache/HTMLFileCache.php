@@ -98,22 +98,29 @@ class HTMLFileCache extends FileCacheBase {
 			// Below are header setting params
 			} elseif ( $query === 'maxage' || $query === 'smaxage' ) {
 				continue;
-			// Uselang value is checked below
-			} elseif ( $query === 'uselang' ) {
-				continue;
 			}
 
+			// Anything else, including uselang and variant, varies the rendered
+			// output and would end up sharing the single cache file per page.
 			return false;
 		}
 
 		$user = $context->getUser();
-		// Check for non-standard user language; this covers uselang,
-		// and extensions for auto-detecting user language.
 		$ulang = $context->getLanguage();
+		$contentLang = $services->getContentLanguage();
+		$defaultVariant = $config->get( MainConfigNames::DefaultLanguageVariant );
 
-		// Check that there are no other sources of variation
-		if ( $user->isRegistered() ||
-			!$ulang->equals( $services->getContentLanguage() ) ) {
+		// The cached HTML is only safe to serve if every request that can reach it is
+		// rendered in the same interface language. Anonymous users are given the
+		// default language variant as their interface language (see
+		// UserOptionsManager), so only accepting the content language here used to
+		// disable the file cache on every wiki that sets $wgDefaultLanguageVariant.
+		// Requests in any other language are rejected by the query checks above.
+		$sameLanguage = $ulang->equals( $contentLang ) || (
+			$defaultVariant &&
+			strtolower( $ulang->getCode() ) === strtolower( $defaultVariant )
+		);
+		if ( $user->isRegistered() || !$sameLanguage ) {
 			return false;
 		}
 
