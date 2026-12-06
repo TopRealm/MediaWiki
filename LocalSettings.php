@@ -74,6 +74,7 @@ $wgPingback = false;
 ## 缓存设置
 # 缓存类型
 $wgMainCacheType = CACHE_ACCEL;
+$wgMainStash = CACHE_ACCEL;
 $wgParserCacheType = CACHE_ACCEL;
 $wgMessageCacheType = CACHE_ACCEL;
 $wgSessionCacheType = CACHE_MEMCACHED;
@@ -311,7 +312,7 @@ $wgHooks['SkinAddFooterLinks'][] = static function ( Skin $skin, string $key, ar
 };
 
 ## 工作队列
-$wgJobRunRate = 0.5;
+$wgJobRunRate = 0.1; # 10% 的请求会触发工作队列运行
 $wgRunJobsAsync = true;
 
 ## 跨wiki导入来源
