@@ -247,6 +247,9 @@ $wgLogos = [
 ];
 $wgFavicon = "https://youshou.wiki/favicon.ico";
 
+## 不显示页面保护状态图标
+$wgEnableProtectionIndicators = false;
+
 ## iOS“添加到主页”指定图标
 $wgAppleTouchIcon = "https://image.youshou.wiki/thumb/0/0c/Touch-icon.png/150px-Touch-icon.png";
 
