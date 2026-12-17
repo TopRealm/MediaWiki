@@ -50,7 +50,7 @@ $wgSitemapNamespaces = [
 $wgGitBin = '/usr/bin/git';
 $wgGitRepositoryViewers['https://git.qiuwen.net.cn/(.*?)(.git)?'] = 'https://git.qiuwen.net.cn/$1/commit/%H';
 $wgGitRepositoryViewers['https://github.com/(.*?)(.git)?'] = 'https://github.com/$1/commit/%H';
-$wgGitRepositoryViewers['https://ghfast.top/https://github.com/(.*?)(.git)?'] = 'https://github.com/$1/commit/%H';
+$wgGitRepositoryViewers['https://gh-proxy.com/https://github.com/(.*?)(.git)?'] = 'https://github.com/$1/commit/%H';
 $wgGitRepositoryViewers['https://gitee.com/(.*?)(.git)?'] = 'https://gitee.com/$1/commit/%H';
 $wgGitInfoCacheDirectory = "/www/wwwroot/MediaWiki/cache/gitinfo";
 
