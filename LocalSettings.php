@@ -220,11 +220,8 @@ $wgApiFrameOptions = 'SAMEORIGIN';
 
 # CDN
 $wgUseCdn = true;
-$wgUsePrivateIPs = true;
-$wgCdnServersNoPurge[] = "0.0.0.0/0";
-#$wgCdnServersNoPurge[] = "103.15.97.0/24";
-#$wgCdnServersNoPurge[] = "49.7.41.0/24";
-#$wgCdnServersNoPurge[] = "36.110.205.0/24";
+# Nginx 已通过特定请求头设置 REMOTE_ADDR；此处不信任 X-Forwarded-For 代理链。
+$wgUsePrivateIPs = false;
 
 # RateLimit频率限制
 $wgRateLimits['edit']['user'] = [ 30, 30 ];
