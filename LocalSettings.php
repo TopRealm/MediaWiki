@@ -74,7 +74,7 @@ $wgPingback = false;
 ## 缓存设置
 # 缓存类型
 $wgMainCacheType = CACHE_ACCEL;
-$wgMainStash = CACHE_ACCEL;
+$wgMainStash = 'redis-local';
 $wgParserCacheType = CACHE_ACCEL;
 $wgMessageCacheType = CACHE_ACCEL;
 $wgSessionCacheType = CACHE_MEMCACHED;
