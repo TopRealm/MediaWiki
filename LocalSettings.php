@@ -107,8 +107,8 @@ $wgResourceLoaderMaxage = [
 $wgCacheDirectory = "$IP/cache";
 
 # 文件缓存
-$wgUseFileCache = true;
-$wgFileCacheDirectory = $wgCacheDirectory;
+$wgUseFileCache = false;
+$wgFileCacheDirectory = "$wgCacheDirectory/filecache";
 
 ## 邮件系统
 require_once "/www/wwwroot/mw-utils/YsArchives-Settings/EmailSmtpPassword.php";
