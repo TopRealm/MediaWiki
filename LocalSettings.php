@@ -107,7 +107,7 @@ $wgResourceLoaderMaxage = [
 $wgCacheDirectory = "$IP/cache";
 
 # 文件缓存
-$wgUseFileCache = false;
+$wgUseFileCache = true;
 $wgFileCacheDirectory = "$wgCacheDirectory/filecache";
 
 ## 邮件系统
