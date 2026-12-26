@@ -5,9 +5,16 @@ PHP 8.4 workboard: https://phabricator.wikimedia.org/tag/php_8.4_support/
 PHP 8.5 workboard: https://phabricator.wikimedia.org/tag/php_8.5_support/
 PHP 8.6 workboard: https://phabricator.wikimedia.org/tag/php_8.6_support/
 
-== MediaWiki 1.47.2 ==
+== MediaWiki 1.47.3 ==
 
 THIS IS NOT A RELEASE YET
+
+=== Changes since 1.47.2 ===
+* Localisation updates.
+
+== MediaWiki 1.47.2 ==
+
+This is a maintenance release of the MediaWiki 1.47 branch.
 
 === Changes since 1.47.1 ===
 * Localisation updates.
@@ -40,6 +47,32 @@ THIS IS NOT A RELEASE YET
 * Upgrading wikimedia/css-sanitizer (v6.2.1 => v6.2.3).
 * Upgrading wikimedia/parsoid (v0.24.2 => v0.24.3).
 * Upgrading wikimedia/utfnormal (4.0.0 => 5.0.0).
+* (T447218) ParserOutput: Skip invalid image names in collectMetadata().
+* (T449796) mediawiki.special.block: Remove unused cancel icon.
+* (T449789) HTMLForm: Preload 'jquery.makeCollapsible' only for OOUI forms.
+* (T449975) The default password hashing costs in $wgPasswordConfig have been
+  raised to match current recommendations: "pbkdf2" (the default
+  $wgPasswordDefault) now uses 220,000 rounds of PBKDF2-HMAC-SHA512 instead of
+  30,000, and "bcrypt" uses cost 12 instead of 9. Existing password hashes keep
+  working and are rehashed with the new settings when users next log in. Each
+  login now takes about seven times (PBKDF2) or eight times (bcrypt) as much
+  CPU time for hashing, around 0.1 seconds per login for PBKDF2 on current
+  hardware. Wikis that need the old values can set them in $wgPasswordConfig.
+* (T426517) Remove unused giorgiosironi/eris dev dependency.
+* HTMLForm: Make parameter optional in HTMLNamespacesMultiselectField.
+* HTMLSelectNamespaceWithButton: Add Codex rendering.
+* (T358048) HTMLMultiSelectField: Add Codex rendering.
+* (T443976) HTMLSelectOrOtherField: Point the field label to the select.
+* (T443976) HTMLSelectAndOtherField: Point the label to the select, remove
+  raw maxlength-unit.
+* (T443976) HTMLSelectAndOtherField: Put cssclass on the wrapper only.
+* (T377566, T426517) Remove HamcrestPHPUnitIntegration and hamcrest/hamcrest-php
+  dev dependency.
+* PHPVersionCheck: Make the upper bound of known-bad ranges inclusive.
+* LegacyHandler: Fix test failures without 'sockets' extension.
+* (T228932) Skin: Only link to Special:Mute when it can be used.
+* Password: Compare parameters as strings in needsUpdate().
+* Password: Use the configured type name in Argon2Password::toString().
 
 == MediaWiki 1.47.1 ==
 

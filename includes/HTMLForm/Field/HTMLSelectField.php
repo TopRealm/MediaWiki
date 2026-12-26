@@ -37,7 +37,7 @@ class HTMLSelectField extends HTMLFormField {
 	 * @stable to override
 	 */
 	public function getInputHTML( $value ) {
-		$select = new XmlSelect( $this->mName, $this->mID, strval( $value ) );
+		$select = new XmlSelect( $this->mName, $this->getLabelForId(), strval( $value ) );
 
 		if ( $this->isDisabledNoJs( $this->mParent->mFieldData ) ) {
 			$select->setAttribute( 'disabled', 'disabled' );
@@ -49,8 +49,9 @@ class HTMLSelectField extends HTMLFormField {
 			$select->setAttribute( $name, $value );
 		}
 
-		if ( $this->mClass !== '' ) {
-			$select->setAttribute( 'class', $this->mClass );
+		$selectClass = $this->getSelectClass();
+		if ( $selectClass !== '' ) {
+			$select->setAttribute( 'class', $selectClass );
 		}
 
 		$select->addOptions( $this->getOptions() );
@@ -85,7 +86,7 @@ class HTMLSelectField extends HTMLFormField {
 
 	/** @inheritDoc */
 	public function getInputCodex( $value, $hasErrors ) {
-		$select = new XmlSelect( $this->mName, $this->mID, strval( $value ) );
+		$select = new XmlSelect( $this->mName, $this->getLabelForId(), strval( $value ) );
 
 		if ( $this->isDisabledNoJs( $this->mParent->mFieldData ) ) {
 			$select->setAttribute( 'disabled', 'disabled' );
@@ -98,13 +99,23 @@ class HTMLSelectField extends HTMLFormField {
 		}
 
 		// TODO: Add support for error class once it's implemented in the Codex CSS-only Select.
-		$selectClass = 'cdx-select';
-		$selectClass .= $this->mClass !== '' ? ' ' . $this->mClass : '';
-		$select->setAttribute( 'class', $selectClass );
+		$selectClass = $this->getSelectClass();
+		$select->setAttribute( 'class', 'cdx-select' . ( $selectClass !== '' ? ' ' . $selectClass : '' ) );
 
 		$select->addOptions( $this->getOptions() );
 
 		return $select->getHTML();
+	}
+
+	/**
+	 * Get the 'cssclass' value to add to the select element.
+	 *
+	 * @stable to override
+	 * @since 1.48 (also backported to 1.47.2)
+	 * @return string
+	 */
+	protected function getSelectClass(): string {
+		return $this->mClass;
 	}
 
 	/**

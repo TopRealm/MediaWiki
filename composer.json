@@ -21,7 +21,7 @@
 	},
 	"prefer-stable": true,
 	"require": {
-		"composer/semver": "3.6.0",
+		"composer/semver": "3.6.2",
 		"ext-calendar": "*",
 		"ext-ctype": "*",
 		"ext-dom": "*",
@@ -95,8 +95,6 @@
 		"ergebnis/phpunit-slow-test-detector": "2.26.0",
 		"ext-simplexml": "*",
 		"fig/log-test": "1.2.1",
-		"giorgiosironi/eris": "^0.14.0",
-		"hamcrest/hamcrest-php": "^2.0",
 		"mediawiki/mediawiki-codesniffer": "52.0.1",
 		"mediawiki/mediawiki-phan-config": "0.20.0",
 		"mediawiki/minus-x": "2.0.1",
@@ -107,14 +105,13 @@
 		"psy/psysh": "^0.12.19",
 		"seld/jsonlint": "1.12.1",
 		"wikimedia/alea": "1.0.1",
-		"wikimedia/testing-access-wrapper": "4.0.0",
-		"wmde/hamcrest-html-matchers": "^1.0.0"
+		"wikimedia/testing-access-wrapper": "4.0.0"
 	},
 	"replace": {
 		"krinkle/intuition": "2.3.99",
 		"symfony/polyfill-ctype": "1.99",
 		"symfony/polyfill-intl-grapheme": "1.17.1",
-		"symfony/polyfill-intl-normalizer": "1.17.1",
+		"symfony/polyfill-intl-normalizer": "1.99",
 		"symfony/polyfill-mbstring": "1.99",
 		"symfony/polyfill-php80": "1.99",
 		"symfony/polyfill-php81": "1.99",
@@ -146,12 +143,6 @@
 		"psr-4": {
 			"MediaWiki\\Composer\\": "includes/Composer"
 		}
-	},
-	"autoload-dev": {
-		"files": [
-			"vendor/hamcrest/hamcrest-php/hamcrest/Hamcrest.php",
-			"vendor/wmde/hamcrest-html-matchers/src/functions.php"
-		]
 	},
 	"scripts": {
 		"mw-install:sqlite": "@php maintenance/run.php install --server=http://localhost:4000 --dbtype sqlite --with-developmentsettings --dbpath cache/ --scriptpath= --pass adminpassword MediaWiki Admin",
