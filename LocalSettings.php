@@ -213,6 +213,7 @@ $wgAuthenticationTokenVersion = "1";
 $wgSecureLogin = true;
 
 # 密码策略
+$wgPasswordDefault = 'argon2';
 $wgPasswordPolicy['policies']['default']['MinimalPasswordLength'] = 8;
 $wgPasswordPolicy['policies']['default']['MaximalPasswordLength'] = 128;
 
